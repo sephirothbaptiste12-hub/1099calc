@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefCalc: 1099 Tax Calculator for Consultants &amp; coaches (2026)</title>
+<meta name="description" content="Free 1099 tax calculator for consultants and business coaches: federal tax, take-home pay and quarterly set-aside.">
+<link rel="canonical" href="https://sephirothbaptiste12-hub.github.io/1099calc/labs/consultants/">
+<meta property="og:title" content="BriefCalc: 1099 Tax Calculator for Consultants &amp; coaches (2026)">
+<meta property="og:description" content="Free 1099 tax calculator for consultants and business coaches: federal tax, take-home pay and quarterly set-aside.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sephirothbaptiste12-hub.github.io/1099calc/labs/consultants/">
+<meta property="og:site_name" content="BriefCalc">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#166534">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Crect width='64' height='56' rx='12' fill='%23166534'/%3E%3Ctext x='32' y='36' font-family='Arial' font-size='22' font-weight='700' text-anchor='middle' fill='white'%3E1099%3C/text%3E%3C/svg%3E">
+<style>
+:root{--a:#166534;--bg:#f0fdf4;--ink:#0b2a15;--line:#e2ddd2;--muted:#5c6475;--soft:#fff;--r:16px;--sh:0 1px 2px rgba(20,26,46,.06),0 12px 30px -14px rgba(20,26,46,.2);}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg) radial-gradient(900px 380px at 90% -120px,rgba(255,255,255,.9),rgba(255,255,255,0)) ;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.narrow{max-width:780px}
+a{color:var(--a);text-underline-offset:3px}
+.bar{background:var(--a);color:#fff}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:58px;padding-top:6px;padding-bottom:6px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:850;font-size:1.14rem;letter-spacing:-.02em;text-decoration:none}
+.mark{display:inline-grid;place-items:center;width:36px;height:30px;border-radius:8px;background:#fff;color:var(--a);font-size:.72rem;font-weight:900;letter-spacing:.03em;transform:rotate(-3deg)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap;font-size:.9rem}
+.bar nav a{color:#fff;opacity:.9;text-decoration:none;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
+.bar nav a:hover{opacity:1;background:rgba(255,255,255,.22)}
+main{padding:30px 0 56px}
+.kicker{display:inline-block;margin:0 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--a);background:rgba(255,255,255,.7);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
+h1{font-size:clamp(1.85rem,4.2vw,2.7rem);line-height:1.1;letter-spacing:-.03em;font-weight:850;margin:0 0 12px}
+h1::after{content:"";display:block;width:76px;height:6px;border-radius:6px;background:var(--a);opacity:.85;margin-top:14px}
+.lede{font-size:1.08rem;max-width:62ch;margin:0 0 20px}
+h2{font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.2;letter-spacing:-.02em;font-weight:820;margin:38px 0 10px}
+p{margin:0 0 14px}
+ul{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:6px}
+.calc{background:#fff;border:1px solid var(--line);border-top:5px solid var(--a);border-radius:var(--r);box-shadow:var(--sh);padding:22px;margin:0 0 8px}
+.calc h2{margin:0 0 12px;font-size:1.08rem}
+.calc-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.field label{display:block;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#454e66;margin-bottom:5px}
+.field input,.field select{width:100%;font:inherit;font-size:1.02rem;font-weight:650;padding:10px 12px;border:1.5px solid #cfd6e6;border-radius:10px;background:#fbfbfd;color:#141a2e}
+.field input:focus,.field select:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px rgba(27,77,228,.12);background:#fff}
+.field .hint{font-size:.76rem;color:var(--muted);margin-top:3px}
+.calc-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;background:var(--a);color:#fff;border:0;border-radius:999px;padding:11px 24px;cursor:pointer}
+.btn:hover{filter:brightness(.9)}
+.btn:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
+.small{font-size:.86rem} .muted{color:var(--muted)}
+.results{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#f7f8fb;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stat .label{display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.stat .value{display:block;font-size:1.38rem;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat.hero{background:var(--a);border-color:transparent;color:#fff}
+.stat.hero .label{color:rgba(255,255,255,.82)}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:rgba(255,255,255,.6);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:#3c4560}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:nth-child(even) td{background:#faf9f5}
+.note{background:#fff8e1;border:1px solid #f0d68a;border-radius:12px;padding:12px 15px;font-size:.92rem;color:#3d2c00}
+details.faq{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 16px;margin-bottom:9px;box-shadow:0 1px 2px rgba(20,26,46,.05)}
+details.faq summary{cursor:pointer;font-weight:760;padding:13px 26px 13px 0;list-style:none;position:relative}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:#fff;font-weight:850;line-height:1}
+details.faq[open] summary::after{content:"\2013"}
+details.faq p{margin:0 0 13px;padding-right:4px}
+.more{display:grid;gap:10px}
+.more a{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--a);border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:760;color:var(--ink);box-shadow:0 1px 2px rgba(20,26,46,.05)}
+.more a:hover{border-color:var(--a)}
+footer{background:var(--ink);color:#c9cfdd;padding:30px 0 24px;font-size:.86rem;margin-top:20px}
+footer a{color:#fff}
+footer p{margin:0 0 10px}
+.views{color:#fff}
+.views strong{color:#ffd76a}
+.fine{opacity:.75}
+@media (max-width:640px){body{font-size:16px}.calc-fields{grid-template-columns:1fr 1fr}.results-grid{grid-template-columns:1fr 1fr}.calc{padding:17px}}
+@media (max-width:420px){.calc-fields,.results-grid{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "BriefCalc for Consultants & coaches", "url": "https://sephirothbaptiste12-hub.github.io/1099calc/labs/consultants/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "description": "Free 1099 tax calculator for consultants and business coaches: federal tax, take-home pay and quarterly set-aside.", "isPartOf": {"@type": "WebSite", "name": "1099Calc", "url": "https://sephirothbaptiste12-hub.github.io/1099calc/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How can I cut the tax bill at a six-figure income?", "acceptedAnswer": {"@type": "Answer", "text": "The biggest legal levers are retirement plans (SEP-IRA or solo 401(k): roughly $70,000 and change for 2026), a health savings account if you have a high-deductible plan, and the QBI deduction your preparer can claim. This calculator leaves all of those out, so treat the number it shows as the ceiling."}}, {"@type": "Question", "name": "What are the 2026 quarterly dates?", "acceptedAnswer": {"@type": "Answer", "text": "April 15, June 15 and September 15, 2026, and January 15, 2027. Each quarterly payment is roughly a quarter of the set-aside figure above."}}, {"@type": "Question", "name": "Is it worth becoming an S-corp?", "acceptedAnswer": {"@type": "Answer", "text": "It can be once profits are solidly six figures, because only the salary you pay yourself carries self-employment tax. But you add payroll, a separate return and a reasonable-compensation rule. Run the numbers with an accountant before switching."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sephirothbaptiste12-hub.github.io/1099calc/"}, {"@type": "ListItem", "position": 2, "name": "By profession", "item": "https://sephirothbaptiste12-hub.github.io/1099calc/labs/"}, {"@type": "ListItem", "position": 3, "name": "BriefCalc", "item": "https://sephirothbaptiste12-hub.github.io/1099calc/labs/consultants/"}]}</script>
+<script defer src="../../assets/calc.js?v=2026-12-25b"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="./"><span class="mark">1099</span> BriefCalc</a>
+    <nav aria-label="Site"><a href="../">All calculators</a><a href="../../">1099Calc home</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="kicker">Consultants &amp; coaches &middot; Tax year 2026</p>
+<h1>Consultant taxes: six figures, no W-2, and what you owe</h1>
+<p class="lede">Free 1099 tax calculator for consultants and business coaches: federal tax, take-home pay and quarterly set-aside.</p>
+<form class="calc" data-calc="1099" id="calc" novalidate>
+<h2>BriefCalc &mdash; 2026 federal tax estimate</h2>
+<div class="calc-fields">
+  <div class="field"><label for="l-income">1099 income for the year</label><input id="l-income" name="income" type="number" inputmode="decimal" min="0" step="100" value="120000"><div class="hint">Before expenses. 1099-NEC, 1099-K or cash &mdash; all of it.</div></div>
+  <div class="field"><label for="l-expenses">Business expenses</label><input id="l-expenses" name="expenses" type="number" inputmode="decimal" min="0" step="100" value="12000"><div class="hint">Deductible costs. Enter 0 if none.</div></div>
+  <div class="field"><label for="l-status">Filing status</label><select id="l-status" name="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn" type="submit">Calculate</button><span class="small muted">Updates as you type &middot; 2026 federal tax</span></div>
+<div class="results" aria-live="polite">
+  <div class="results-grid">
+    <div class="stat hero"><span class="label">Total federal tax</span><span class="value" data-out="totalTax">$28,511</span></div>
+    <div class="stat"><span class="label">Self-employment tax</span><span class="value" data-out="seTax">$15,260</span></div>
+    <div class="stat"><span class="label">Federal income tax</span><span class="value" data-out="incomeTax">$13,251</span></div>
+    <div class="stat"><span class="label">Effective tax rate</span><span class="value" data-out="effectiveRate">26.4%</span></div>
+    <div class="stat"><span class="label">Quarterly set-aside</span><span class="value" data-out="quarterly">$7,128</span></div>
+    <div class="stat"><span class="label">Take-home after federal tax</span><span class="value" data-out="takeHome">$79,489</span></div>
+  </div>
+  <p class="small muted" style="margin:10px 0 0">Federal only. Excludes state tax, credits and the QBI deduction.</p>
+</div>
+</form>
+<h2>What consultants &amp; coaches keep in 2026</h2>
+<p>Estimated federal tax for a single filer after typical write-offs of $12,000 a year, using the standard deduction. State tax, credits and the QBI deduction are not included.</p>
+<div class="tw"><table>
+<thead><tr><th>1099 income</th><th class="num">Write-offs</th><th class="num">Self-employment tax</th><th class="num">Federal income tax</th><th class="num">Total federal tax</th><th class="num">Take-home</th><th class="num">Set aside each quarter</th></tr></thead>
+<tbody><tr><td><strong>$75,000</strong></td><td class="num">$12,000</td><td class="num">$8,902</td><td class="num">$4,846</td><td class="num"><strong>$13,748</strong></td><td class="num">$49,252</td><td class="num">$3,437</td></tr>
+<tr><td><strong>$100,000</strong></td><td class="num">$12,000</td><td class="num">$12,434</td><td class="num">$9,162</td><td class="num"><strong>$21,596</strong></td><td class="num">$66,404</td><td class="num">$5,399</td></tr>
+<tr><td><strong>$125,000</strong></td><td class="num">$12,000</td><td class="num">$15,966</td><td class="num">$14,274</td><td class="num"><strong>$30,240</strong></td><td class="num">$82,760</td><td class="num">$7,560</td></tr>
+<tr><td><strong>$150,000</strong></td><td class="num">$12,000</td><td class="num">$19,499</td><td class="num">$19,514</td><td class="num"><strong>$39,013</strong></td><td class="num">$98,987</td><td class="num">$9,753</td></tr></tbody>
+</table></div>
+<p class="small muted">Both the self-employment tax (15.3% on 92.35% of profit) and income tax (2026 brackets) are included. The calculator above uses your own numbers instead of these examples.</p>
+<h2>How consultants &amp; coaches get paid &mdash; and which tax forms to expect</h2>
+<ul><li>Clients pay you on 1099-NEC once the total passes $600; retainers paid to your LLC land the same way. All of it is Schedule C income.</li>
+<li>Speaking fees and workshop income might come on a 1099-MISC or 1099-NEC — either way, report it.</li>
+<li>If you are an adviser through a platform or an agency that takes a cut, their fee is a deduction.</li></ul>
+<h2>Deductions consultants &amp; coaches can actually claim</h2>
+<ul><li>Travel to client sites: airfare, hotel, mileage at 72.5¢ or 76¢ a mile in 2026</li>
+<li>Coworking membership, office rent and the home office business share</li>
+<li>Professional liability insurance, licences, association dues and certifications</li>
+<li>Software: CRM, scheduling, course platform, accounting and AI tools</li>
+<li>50% of business meals with clients or prospects — keep the receipt</li>
+<li>Contractors and VAs you pay to deliver work, plus coaching and courses you buy</li></ul>
+<p class="note"><strong>Watch out:</strong> Paying yourself a &#x27;salary&#x27; from your sole proprietor business is not deductible — you take draws from profit. S-corp wages are a different setup and need real payroll.</p>
+<h2>Questions consultants &amp; coaches ask about taxes</h2>
+<details class="faq"><summary>How can I cut the tax bill at a six-figure income?</summary><p>The biggest legal levers are retirement plans (SEP-IRA or solo 401(k): roughly $70,000 and change for 2026), a health savings account if you have a high-deductible plan, and the QBI deduction your preparer can claim. This calculator leaves all of those out, so treat the number it shows as the ceiling.</p></details>
+<details class="faq"><summary>What are the 2026 quarterly dates?</summary><p>April 15, June 15 and September 15, 2026, and January 15, 2027. Each quarterly payment is roughly a quarter of the set-aside figure above.</p></details>
+<details class="faq"><summary>Is it worth becoming an S-corp?</summary><p>It can be once profits are solidly six figures, because only the salary you pay yourself carries self-employment tax. But you add payroll, a separate return and a reasonable-compensation rule. Run the numbers with an accountant before switching.</p></details>
+<h2>Keep going</h2>
+<div class="more"><a href="../../quarterly-tax-calculator/">Quarterly tax calculator</a>
+<a href="../../1099-tax-calculator/">1099 tax calculator</a>
+<a href="../../1099-tax-deductions/">1099 tax deductions</a></div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><strong>BriefCalc</strong> is part of <a href="../../">1099Calc</a> &mdash; free federal tax calculators for the 2026 tax year. <a href="../">Every calculator in the lab</a> &middot; <a href="../../about/">About &amp; privacy</a></p>
+    <p><strong>Estimates only &mdash; not tax advice.</strong> Federal estimate for the 2026 tax year, single source of self-employment income, standard deduction; no state or local tax, credits or QBI deduction. Rules change and your situation may differ &mdash; check IRS.gov or a tax professional.</p>
+    <p class="views" id="lab-visit-line" hidden>Visits to this page so far: <strong id="lab-visit-count"></strong></p>
+    <p class="fine">Last updated December 25, 2026.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var line = document.getElementById('lab-visit-line'), out = document.getElementById('lab-visit-count');
+  if (!line || !out || !window.fetch || location.protocol === 'file:' || navigator.webdriver) return;
+  var k = 'labcounted-consultants', counted = false;
+  try { counted = sessionStorage.getItem(k) === '1'; if (!counted) sessionStorage.setItem(k, '1'); } catch (e) { counted = false; }
+  fetch('https://abacus.jasoncameron.dev/' + (counted ? 'get/' : 'hit/') + 'sephirothbaptiste12-hub/1099calc-lab-consultants', { mode: 'cors', cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && typeof j.value === 'number') { out.textContent = j.value.toLocaleString('en-US'); line.hidden = false; } })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
