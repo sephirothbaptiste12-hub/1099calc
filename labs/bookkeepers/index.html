@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TallyCalc: 1099 Tax Calculator for Bookkeepers, notaries &amp; tax preparers (2026)</title>
+<meta name="description" content="Free 1099 tax calculator for bookkeepers, notaries and tax preparers: federal tax, take-home pay and quarterly set-aside from client fees.">
+<link rel="canonical" href="https://sephirothbaptiste12-hub.github.io/1099calc/labs/bookkeepers/">
+<meta property="og:title" content="TallyCalc: 1099 Tax Calculator for Bookkeepers, notaries &amp; tax preparers (2026)">
+<meta property="og:description" content="Free 1099 tax calculator for bookkeepers, notaries and tax preparers: federal tax, take-home pay and quarterly set-aside from client fees.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sephirothbaptiste12-hub.github.io/1099calc/labs/bookkeepers/">
+<meta property="og:site_name" content="TallyCalc">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#115e59">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Crect width='64' height='56' rx='12' fill='%23115e59'/%3E%3Ctext x='32' y='36' font-family='Arial' font-size='22' font-weight='700' text-anchor='middle' fill='white'%3E1099%3C/text%3E%3C/svg%3E">
+<style>
+:root{--a:#115e59;--bg:#f0fdfa;--ink:#08302d;--line:#e2ddd2;--muted:#5c6475;--soft:#fff;--r:16px;--sh:0 1px 2px rgba(20,26,46,.06),0 12px 30px -14px rgba(20,26,46,.2);}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg) radial-gradient(900px 380px at 90% -120px,rgba(255,255,255,.9),rgba(255,255,255,0)) ;line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.narrow{max-width:780px}
+a{color:var(--a);text-underline-offset:3px}
+.bar{background:var(--a);color:#fff}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:58px;padding-top:6px;padding-bottom:6px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:850;font-size:1.14rem;letter-spacing:-.02em;text-decoration:none}
+.mark{display:inline-grid;place-items:center;width:36px;height:30px;border-radius:8px;background:#fff;color:var(--a);font-size:.72rem;font-weight:900;letter-spacing:.03em;transform:rotate(-3deg)}
+.bar nav{display:flex;gap:6px;flex-wrap:wrap;font-size:.9rem}
+.bar nav a{color:#fff;opacity:.9;text-decoration:none;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12)}
+.bar nav a:hover{opacity:1;background:rgba(255,255,255,.22)}
+main{padding:30px 0 56px}
+.kicker{display:inline-block;margin:0 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--a);background:rgba(255,255,255,.7);border:1px solid var(--line);padding:4px 12px;border-radius:999px}
+h1{font-size:clamp(1.85rem,4.2vw,2.7rem);line-height:1.1;letter-spacing:-.03em;font-weight:850;margin:0 0 12px}
+h1::after{content:"";display:block;width:76px;height:6px;border-radius:6px;background:var(--a);opacity:.85;margin-top:14px}
+.lede{font-size:1.08rem;max-width:62ch;margin:0 0 20px}
+h2{font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.2;letter-spacing:-.02em;font-weight:820;margin:38px 0 10px}
+p{margin:0 0 14px}
+ul{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:6px}
+.calc{background:#fff;border:1px solid var(--line);border-top:5px solid var(--a);border-radius:var(--r);box-shadow:var(--sh);padding:22px;margin:0 0 8px}
+.calc h2{margin:0 0 12px;font-size:1.08rem}
+.calc-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.field label{display:block;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#454e66;margin-bottom:5px}
+.field input,.field select{width:100%;font:inherit;font-size:1.02rem;font-weight:650;padding:10px 12px;border:1.5px solid #cfd6e6;border-radius:10px;background:#fbfbfd;color:#141a2e}
+.field input:focus,.field select:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 4px rgba(27,77,228,.12);background:#fff}
+.field .hint{font-size:.76rem;color:var(--muted);margin-top:3px}
+.calc-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:800;background:var(--a);color:#fff;border:0;border-radius:999px;padding:11px 24px;cursor:pointer}
+.btn:hover{filter:brightness(.9)}
+.btn:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
+.small{font-size:.86rem} .muted{color:var(--muted)}
+.results{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+.results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#f7f8fb;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+.stat .label{display:block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.stat .value{display:block;font-size:1.38rem;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat.hero{background:var(--a);border-color:transparent;color:#fff}
+.stat.hero .label{color:rgba(255,255,255,.82)}
+.tw{overflow-x:auto;margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:rgba(255,255,255,.6);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:#3c4560}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:nth-child(even) td{background:#faf9f5}
+.note{background:#fff8e1;border:1px solid #f0d68a;border-radius:12px;padding:12px 15px;font-size:.92rem;color:#3d2c00}
+details.faq{border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 16px;margin-bottom:9px;box-shadow:0 1px 2px rgba(20,26,46,.05)}
+details.faq summary{cursor:pointer;font-weight:760;padding:13px 26px 13px 0;list-style:none;position:relative}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--a);color:#fff;font-weight:850;line-height:1}
+details.faq[open] summary::after{content:"\2013"}
+details.faq p{margin:0 0 13px;padding-right:4px}
+.more{display:grid;gap:10px}
+.more a{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--a);border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:760;color:var(--ink);box-shadow:0 1px 2px rgba(20,26,46,.05)}
+.more a:hover{border-color:var(--a)}
+footer{background:var(--ink);color:#c9cfdd;padding:30px 0 24px;font-size:.86rem;margin-top:20px}
+footer a{color:#fff}
+footer p{margin:0 0 10px}
+.views{color:#fff}
+.views strong{color:#ffd76a}
+.fine{opacity:.75}
+@media (max-width:640px){body{font-size:16px}.calc-fields{grid-template-columns:1fr 1fr}.results-grid{grid-template-columns:1fr 1fr}.calc{padding:17px}}
+@media (max-width:420px){.calc-fields,.results-grid{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "TallyCalc for Bookkeepers, notaries & tax preparers", "url": "https://sephirothbaptiste12-hub.github.io/1099calc/labs/bookkeepers/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "description": "Free 1099 tax calculator for bookkeepers, notaries and tax preparers: federal tax, take-home pay and quarterly set-aside from client fees.", "isPartOf": {"@type": "WebSite", "name": "1099Calc", "url": "https://sephirothbaptiste12-hub.github.io/1099calc/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an LLC to deduct my laptop and software?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sole proprietors deduct ordinary business costs on Schedule C exactly the same way. An LLC or corporation is a legal-shield question, not a tax-deduction question."}}, {"@type": "Question", "name": "A client pays me by Zelle or Venmo — do I still report it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All business income counts whether it arrives by ACH, card, check or payment app. Use one business account so the bookkeeping stays clean."}}, {"@type": "Question", "name": "Can I deduct the fee I pay another bookkeeper or tax preparer?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — when the preparer bills your business for business work, such as monthly bookkeeping or a business-only return. Your own personal 1040 fee is personal for a sole proprietor, so do not claim it."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sephirothbaptiste12-hub.github.io/1099calc/"}, {"@type": "ListItem", "position": 2, "name": "By profession", "item": "https://sephirothbaptiste12-hub.github.io/1099calc/labs/"}, {"@type": "ListItem", "position": 3, "name": "TallyCalc", "item": "https://sephirothbaptiste12-hub.github.io/1099calc/labs/bookkeepers/"}]}</script>
+<script defer src="../../assets/calc.js?v=2026-12-25b"></script>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="./"><span class="mark">1099</span> TallyCalc</a>
+    <nav aria-label="Site"><a href="../">All calculators</a><a href="../../">1099Calc home</a></nav>
+  </div>
+</header>
+<main>
+<div class="wrap narrow">
+<p class="kicker">Bookkeepers, notaries &amp; tax preparers &middot; Tax year 2026</p>
+<h1>Bookkeeping and notary taxes: flat monthly clients, signing fees and no employer paying half your tax</h1>
+<p class="lede">Free 1099 tax calculator for bookkeepers, notaries and tax preparers: federal tax, take-home pay and quarterly set-aside from client fees.</p>
+<form class="calc" data-calc="1099" id="calc" novalidate>
+<h2>TallyCalc &mdash; 2026 federal tax estimate</h2>
+<div class="calc-fields">
+  <div class="field"><label for="l-income">1099 income for the year</label><input id="l-income" name="income" type="number" inputmode="decimal" min="0" step="100" value="48000"><div class="hint">Before expenses. 1099-NEC, 1099-K or cash &mdash; all of it.</div></div>
+  <div class="field"><label for="l-expenses">Business expenses</label><input id="l-expenses" name="expenses" type="number" inputmode="decimal" min="0" step="100" value="6000"><div class="hint">Deductible costs. Enter 0 if none.</div></div>
+  <div class="field"><label for="l-status">Filing status</label><select id="l-status" name="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn" type="submit">Calculate</button><span class="small muted">Updates as you type &middot; 2026 federal tax</span></div>
+<div class="results" aria-live="polite">
+  <div class="results-grid">
+    <div class="stat hero"><span class="label">Total federal tax</span><span class="value" data-out="totalTax">$8,438</span></div>
+    <div class="stat"><span class="label">Self-employment tax</span><span class="value" data-out="seTax">$5,934</span></div>
+    <div class="stat"><span class="label">Federal income tax</span><span class="value" data-out="incomeTax">$2,504</span></div>
+    <div class="stat"><span class="label">Effective tax rate</span><span class="value" data-out="effectiveRate">20.1%</span></div>
+    <div class="stat"><span class="label">Quarterly set-aside</span><span class="value" data-out="quarterly">$2,110</span></div>
+    <div class="stat"><span class="label">Take-home after federal tax</span><span class="value" data-out="takeHome">$33,562</span></div>
+  </div>
+  <p class="small muted" style="margin:10px 0 0">Federal only. Excludes state tax, credits and the QBI deduction.</p>
+</div>
+</form>
+<h2>What bookkeepers, notaries &amp; tax preparers keep in 2026</h2>
+<p>Estimated federal tax for a single filer after typical write-offs of $6,000 a year, using the standard deduction. State tax, credits and the QBI deduction are not included.</p>
+<div class="tw"><table>
+<thead><tr><th>1099 income</th><th class="num">Write-offs</th><th class="num">Self-employment tax</th><th class="num">Federal income tax</th><th class="num">Total federal tax</th><th class="num">Take-home</th><th class="num">Set aside each quarter</th></tr></thead>
+<tbody><tr><td><strong>$25,000</strong></td><td class="num">$6,000</td><td class="num">$2,685</td><td class="num">$156</td><td class="num"><strong>$2,840</strong></td><td class="num">$16,160</td><td class="num">$710</td></tr>
+<tr><td><strong>$40,000</strong></td><td class="num">$6,000</td><td class="num">$4,804</td><td class="num">$1,612</td><td class="num"><strong>$6,416</strong></td><td class="num">$27,584</td><td class="num">$1,604</td></tr>
+<tr><td><strong>$55,000</strong></td><td class="num">$6,000</td><td class="num">$6,923</td><td class="num">$3,285</td><td class="num"><strong>$10,208</strong></td><td class="num">$38,792</td><td class="num">$2,552</td></tr>
+<tr><td><strong>$80,000</strong></td><td class="num">$6,000</td><td class="num">$10,456</td><td class="num">$6,300</td><td class="num"><strong>$16,756</strong></td><td class="num">$57,244</td><td class="num">$4,189</td></tr></tbody>
+</table></div>
+<p class="small muted">Both the self-employment tax (15.3% on 92.35% of profit) and income tax (2026 brackets) are included. The calculator above uses your own numbers instead of these examples.</p>
+<h2>How bookkeepers, notaries &amp; tax preparers get paid &mdash; and which tax forms to expect</h2>
+<ul><li>Clients pay your business directly, and any client who pays $600 or more through the year should send Form 1099-NEC. Payments made through services like QuickBooks, Bill.com or Stripe can arrive on a 1099-K instead.</li>
+<li>Notary fees from signing companies, title agencies or direct clients work the same way: self-employment income with no withholding.</li>
+<li>You pay 15.3% self-employment tax on 92.35% of profit plus federal income tax. Half of that SE tax then reduces your income for the income-tax piece.</li></ul>
+<h2>Deductions bookkeepers, notaries &amp; tax preparers can actually claim</h2>
+<ul><li>Software: accounting subscriptions, e-sign tools, scheduling apps and client portals</li>
+<li>Laptop, second monitor, printer, scanner, shredder and a webcam worth buying for client calls</li>
+<li>Notary bond, seal and stamp, journal, E&amp;O insurance and state commission or license fees</li>
+<li>Continuing education and certification courses — bookkeeping training, notary seminars, EA or CPA exams</li>
+<li>Home office used for client work ($5 per sq ft, up to 300 sq ft simplified); business share of internet and phone</li>
+<li>Mileage to client offices, title companies and signings at 72.5¢ or 76¢ in 2026; business bank and card fees</li></ul>
+<p class="note"><strong>Watch out:</strong> Keep your work records and your clients&#x27; records apart: a client&#x27;s downloaded bank statements are not your business expense. And a notary bond protects the public, not you — the errors-and-omissions policy is the one that pays when a signing goes wrong, and it is deductible.</p>
+<h2>Questions bookkeepers, notaries &amp; tax preparers ask about taxes</h2>
+<details class="faq"><summary>Do I need an LLC to deduct my laptop and software?</summary><p>No. Sole proprietors deduct ordinary business costs on Schedule C exactly the same way. An LLC or corporation is a legal-shield question, not a tax-deduction question.</p></details>
+<details class="faq"><summary>A client pays me by Zelle or Venmo — do I still report it?</summary><p>Yes. All business income counts whether it arrives by ACH, card, check or payment app. Use one business account so the bookkeeping stays clean.</p></details>
+<details class="faq"><summary>Can I deduct the fee I pay another bookkeeper or tax preparer?</summary><p>Yes — when the preparer bills your business for business work, such as monthly bookkeeping or a business-only return. Your own personal 1040 fee is personal for a sole proprietor, so do not claim it.</p></details>
+<h2>Keep going</h2>
+<div class="more"><a href="../../1099-tax-calculator/">1099 tax calculator</a>
+<a href="../../quarterly-tax-calculator/">Quarterly tax calculator</a>
+<a href="../../home-office-deduction-calculator/">Home office deduction calculator</a></div>
+<h2>More calculators for other kinds of work</h2>
+<div class="more"><a href="../massage-therapists/">PalmCalc &mdash; tax calculator for massage therapists</a>
+<a href="../electricians/">TradeCalc &mdash; tax calculator for electricians &amp; plumbers</a>
+<a href="../rideshare/">CurbCalc &mdash; tax calculator for rideshare drivers</a>
+<a href="../dog-walkers/">LeashCalc &mdash; tax calculator for dog walkers &amp; pet sitters</a>
+<a href="../barbers/">FadeCalc &mdash; tax calculator for barbers &amp; booth renters</a>
+<a href="../personal-trainers/">RepCalc &mdash; tax calculator for personal trainers</a>
+<a href="../developers/">DevCalc &mdash; tax calculator for freelance developers &amp; IT contractors</a>
+<a href="../consultants/">BriefCalc &mdash; tax calculator for consultants &amp; coaches</a>
+<a href="../">See all 35 calculators by profession</a></div>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <p><strong>TallyCalc</strong> is part of <a href="../../">1099Calc</a> &mdash; free federal tax calculators for the 2026 tax year. <a href="../">Every calculator in the lab</a> &middot; <a href="../../about/">About &amp; privacy</a></p>
+    <p><strong>Estimates only &mdash; not tax advice.</strong> Federal estimate for the 2026 tax year, single source of self-employment income, standard deduction; no state or local tax, credits or QBI deduction. Rules change and your situation may differ &mdash; check IRS.gov or a tax professional.</p>
+    <p class="views" id="lab-visit-line" hidden>Visits to this page so far: <strong id="lab-visit-count"></strong></p>
+    <p class="fine">Last updated December 25, 2026.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var line = document.getElementById('lab-visit-line'), out = document.getElementById('lab-visit-count');
+  if (!line || !out || !window.fetch || location.protocol === 'file:' || navigator.webdriver) return;
+  var k = 'labcounted-bookkeepers', counted = false;
+  try { counted = sessionStorage.getItem(k) === '1'; if (!counted) sessionStorage.setItem(k, '1'); } catch (e) { counted = false; }
+  fetch('https://abacus.jasoncameron.dev/' + (counted ? 'get/' : 'hit/') + 'sephirothbaptiste12-hub/1099calc-lab-bookkeepers', { mode: 'cors', cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && typeof j.value === 'number') { out.textContent = j.value.toLocaleString('en-US'); line.hidden = false; } })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>

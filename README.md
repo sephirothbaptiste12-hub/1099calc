@@ -13,6 +13,6 @@ Live at: https://sephirothbaptiste12-hub.github.io/1099calc/
 - `paycheck-calculator-<state>/` — paycheck calculators for states with no income tax on wages (Texas, Florida, Washington, Nevada, Tennessee, Wyoming, South Dakota, Alaska, New Hampshire)
 - `1099-tax-on-<amount>/` — breakdowns from $25,000 to $500,000
 - `how-much-to-set-aside-for-taxes-on-<amount>/` — set-aside plans from $30,000 to $150,000
-- `labs/<slug>/` — the concept lab: 24 niche mini-sites (one per profession), each with its own brand, calculator and Abacus visit counter (`1099calc-lab-<slug>`). Built by `labs_build.py`, which `site_build.py` runs automatically.
+- `labs/<slug>/` — the concept lab: 35 niche mini-sites (one per profession), each with its own brand, calculator and Abacus visit counter (`1099calc-lab-<slug>`). Built by `labs_build.py`, which `site_build.py` runs automatically.
 
 Figures come from IRS Rev. Proc. 2025-32 (2026 brackets and standard deduction) and the IRS self-employment tax rules ($184,500 Social Security wage base for 2026). Estimates only, not tax advice.
