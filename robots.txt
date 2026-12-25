@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sephirothbaptiste12-hub.github.io/1099calc/sitemap.xml

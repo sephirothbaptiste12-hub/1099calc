@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1099 Tax Calculator (2026) — Estimate Federal Tax on 1099 Income</title>
+<meta name="description" content="Free 1099 tax calculator for 2026. Estimate federal income tax, self-employment tax (15.3%), take-home and quarterly payments on any 1099 income and expenses.">
+<link rel="canonical" href="https://sephirothbaptiste12-hub.github.io/1099calc/1099-tax-calculator/">
+<meta property="og:title" content="1099 Tax Calculator (2026) — Estimate Federal Tax on 1099 Income">
+<meta property="og:description" content="Free 1099 tax calculator for 2026. Estimate federal income tax, self-employment tax (15.3%), take-home and quarterly payments on any 1099 income and expenses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sephirothbaptiste12-hub.github.io/1099calc/1099-tax-calculator/">
+<meta property="og:site_name" content="1099Calc">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e6b5b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Crect width='64' height='56' rx='12' fill='%230e6b5b'/%3E%3Ctext x='32' y='36' font-family='Arial' font-size='22' font-weight='700' text-anchor='middle' fill='white'%3E1099%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "1099 Tax Calculator 2026", "description": "Free 1099 tax calculator for 2026. Estimate federal income tax, self-employment tax (15.3%), take-home and quarterly payments on any 1099 income and expenses.", "url": "https://sephirothbaptiste12-hub.github.io/1099calc/1099-tax-calculator/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sephirothbaptiste12-hub.github.io/1099calc/"}, {"@type": "ListItem", "position": 2, "name": "1099 tax calculator", "item": "https://sephirothbaptiste12-hub.github.io/1099calc/1099-tax-calculator/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this calculator include state taxes?", "acceptedAnswer": {"@type": "Answer", "text": "No. It estimates federal income tax and federal self-employment tax only. Most states also tax 1099 income, so add your state's tax separately."}}, {"@type": "Question", "name": "Why is my tax higher on 1099 income than on a salary?", "acceptedAnswer": {"@type": "Answer", "text": "As an employee you split Social Security and Medicare tax with your employer (7.65% each). When you are self-employed you pay both halves — 15.3% — although you get to deduct half of it before income tax is calculated."}}, {"@type": "Question", "name": "Do I have to pay tax on 1099 income if I don't get a form?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Income is taxable when you earn it, whether or not a payer sends a 1099. You just report it on Schedule C and Schedule SE."}}, {"@type": "Question", "name": "Why is my income tax zero at low income but the total is not?", "acceptedAnswer": {"@type": "Answer", "text": "The standard deduction can wipe out income tax, but self-employment tax starts once net earnings reach $400. At $5,000 of profit, for example, the estimate is about $706 of self-employment tax and $0 income tax for a single filer."}}]}</script>
+<script defer src="../assets/calc.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../"><span class="brand-mark">1099</span> 1099Calc</a>
+    <nav aria-label="Main"><a href="../1099-tax-calculator/">1099 calculator</a><a href="../quarterly-tax-calculator/">Quarterly tax</a><a href="../self-employment-tax-calculator/">SE tax</a><a href="../1099-vs-w2-calculator/">W-2 vs 1099</a><a href="../about/">About</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> / <span>1099 tax calculator</span></nav>
+<h1>1099 Tax Calculator (2026)</h1>
+<p class="lede">Estimate what you owe on 1099 income for the 2026 tax year: federal income tax, the 15.3% self-employment tax, your effective rate and how much to set aside each quarter.</p>
+<p class="updated">Updated December 24, 2026 · Uses IRS 2026 brackets and the 2026 Social Security wage base</p>
+<form class="calc" data-calc="1099" id="calc" novalidate>
+<h2>Estimate your 1099 tax</h2>
+<div class="calc-fields">
+  <div class="field"><label for="c-income">1099 income for the year</label><input id="c-income" name="income" type="number" inputmode="decimal" min="0" step="100" value="60000"><div class="hint">Total 1099 pay before expenses — 1099-NEC, 1099-K or cash.</div></div>
+  <div class="field"><label for="c-expenses">Business expenses</label><input id="c-expenses" name="expenses" type="number" inputmode="decimal" min="0" step="100" value="0"><div class="hint">Deductible business costs. Enter 0 if none.</div></div>
+  <div class="field"><label for="c-status">Filing status</label><select id="c-status" name="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn" type="submit">Calculate</button><span class="small muted">Updates as you type · 2026 federal tax</span></div>
+<div class="results" aria-live="polite">
+  <div class="results-grid">
+    <div class="stat hero"><span class="label">Total federal tax</span><span class="value" data-out="totalTax">$12,989</span></div>
+    <div class="stat"><span class="label">Self-employment tax</span><span class="value" data-out="seTax">$8,478</span></div>
+    <div class="stat"><span class="label">Federal income tax</span><span class="value" data-out="incomeTax">$4,511</span></div>
+    <div class="stat"><span class="label">Effective tax rate</span><span class="value" data-out="effectiveRate">21.6%</span></div>
+    <div class="stat"><span class="label">Quarterly set-aside</span><span class="value" data-out="quarterly">$3,247</span></div>
+    <div class="stat"><span class="label">Take-home after federal tax</span><span class="value" data-out="takeHome">$47,011</span></div>
+  </div>
+  <p class="small muted" style="margin:12px 0 0">Federal only. Excludes state tax, credits and the QBI deduction. <a href="#assumptions">See assumptions</a>.</p>
+</div>
+</form>
+<h2>How the estimate works</h2>
+<ol>
+<li><strong>Net profit</strong> = 1099 income − deductible business expenses.</li>
+<li><strong>Self-employment tax</strong> = 12.4% Social Security on 92.35% of net profit up to $184,500, plus 2.9% Medicare on all of it (plus 0.9% over $200,000 single / $250,000 joint).</li>
+<li><strong>Tax break:</strong> you subtract half of the self-employment tax before calculating income tax.</li>
+<li><strong>Income tax</strong> uses the 2026 brackets on that amount minus the standard deduction ($16,100 single, $32,200 joint, $24,150 head of household).</li>
+<li><strong>Total federal tax</strong> is the two added together. Divide by four for an equal quarterly payment.</li>
+</ol>
+<h2>1099 tax by income (single, no expenses)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>1099 income</th><th class="num">Self-employment tax</th><th class="num">Income tax</th><th class="num">Total</th><th class="num">Effective rate</th><th class="num">Quarterly</th></tr></thead>
+<tbody><tr><td><a href="../1099-tax-on-25000/">$25,000</a></td><td class="num">$3,532</td><td class="num">$713</td><td class="num"><strong>$4,246</strong></td><td class="num">17.0%</td><td class="num">$1,061</td></tr><tr><td><a href="../1099-tax-on-40000/">$40,000</a></td><td class="num">$5,652</td><td class="num">$2,281</td><td class="num"><strong>$7,933</strong></td><td class="num">19.8%</td><td class="num">$1,983</td></tr><tr><td><a href="../1099-tax-on-50000/">$50,000</a></td><td class="num">$7,065</td><td class="num">$3,396</td><td class="num"><strong>$10,461</strong></td><td class="num">20.9%</td><td class="num">$2,615</td></tr><tr><td><a href="../1099-tax-on-60000/">$60,000</a></td><td class="num">$8,478</td><td class="num">$4,511</td><td class="num"><strong>$12,989</strong></td><td class="num">21.6%</td><td class="num">$3,247</td></tr><tr><td><a href="../1099-tax-on-75000/">$75,000</a></td><td class="num">$10,597</td><td class="num">$6,504</td><td class="num"><strong>$17,101</strong></td><td class="num">22.8%</td><td class="num">$4,275</td></tr><tr><td><a href="../1099-tax-on-100000/">$100,000</a></td><td class="num">$14,130</td><td class="num">$11,616</td><td class="num"><strong>$25,745</strong></td><td class="num">25.7%</td><td class="num">$6,436</td></tr><tr><td><a href="../1099-tax-on-125000/">$125,000</a></td><td class="num">$17,662</td><td class="num">$16,727</td><td class="num"><strong>$34,389</strong></td><td class="num">27.5%</td><td class="num">$8,597</td></tr><tr><td><a href="../1099-tax-on-150000/">$150,000</a></td><td class="num">$21,194</td><td class="num">$22,191</td><td class="num"><strong>$43,385</strong></td><td class="num">28.9%</td><td class="num">$10,846</td></tr><tr><td><a href="../1099-tax-on-200000/">$200,000</a></td><td class="num">$28,234</td><td class="num">$33,346</td><td class="num"><strong>$61,580</strong></td><td class="num">30.8%</td><td class="num">$15,395</td></tr></tbody></table></div>
+<p>For full explanations of each row, open the matching income page: <a href="../1099-tax-on-25000/">$25,000</a>, <a href="../1099-tax-on-40000/">$40,000</a>, <a href="../1099-tax-on-50000/">$50,000</a>, <a href="../1099-tax-on-60000/">$60,000</a>, <a href="../1099-tax-on-75000/">$75,000</a>, <a href="../1099-tax-on-100000/">$100,000</a>, <a href="../1099-tax-on-125000/">$125,000</a>, <a href="../1099-tax-on-150000/">$150,000</a>, <a href="../1099-tax-on-200000/">$200,000</a>.</p>
+<h2>2026 federal income tax brackets used (single)</h2>
+<div class="table-wrap"><table class="compact">
+<thead><tr><th>Taxable income</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>$0 – $12,400</td><td>10%</td></tr>
+<tr><td>$12,400 – $50,400</td><td>12%</td></tr>
+<tr><td>$50,400 – $105,700</td><td>22%</td></tr>
+<tr><td>$105,700 – $201,775</td><td>24%</td></tr>
+<tr><td>$201,775 – $256,225</td><td>32%</td></tr>
+<tr><td>$256,225 – $640,600</td><td>35%</td></tr>
+<tr><td>Over $640,600</td><td>37%</td></tr>
+</tbody></table></div>
+<p class="small muted">Married filing jointly and head of household brackets are in our calculation engine and applied automatically when you choose that status.</p>
+<h2 id="assumptions">What the estimate assumes</h2>
+<ul>
+<li><strong>2026 federal law only.</strong> Tax brackets and standard deduction from IRS Rev. Proc. 2025-32; self-employment tax from the IRS Schedule SE rules (15.3%, Social Security wage base $184,500).</li>
+<li><strong>One source of income.</strong> 1099 income, no W-2 job (the quarterly calculator lets you add wages and withholding).</li>
+<li><strong>Standard deduction.</strong> No itemized deductions, no credits, no qualified business income (QBI) deduction, no refundable credits.</li>
+<li><strong>No state or local income tax.</strong> Most states tax 1099 income; add yours separately.</li>
+<li><strong>All expenses are deductible.</strong> You are responsible for making sure a cost is an ordinary and necessary business expense and for keeping receipts.</li>
+</ul>
+<div class="note"><strong>This is an estimate, not tax advice.</strong> Your actual return can differ — often by less if the QBI deduction or credits apply, more if you owe state tax or the penalty for underpayment of estimated tax. Confirm with a tax professional or IRS.gov.</div>
+
+<h2>Frequently asked questions</h2>
+<details class="faq"><summary>Does this calculator include state taxes?</summary><p>No. It estimates federal income tax and federal self-employment tax only. Most states also tax 1099 income, so add your state&#x27;s tax separately.</p></details>
+<details class="faq"><summary>Why is my tax higher on 1099 income than on a salary?</summary><p>As an employee you split Social Security and Medicare tax with your employer (7.65% each). When you are self-employed you pay both halves — 15.3% — although you get to deduct half of it before income tax is calculated.</p></details>
+<details class="faq"><summary>Do I have to pay tax on 1099 income if I don&#x27;t get a form?</summary><p>Yes. Income is taxable when you earn it, whether or not a payer sends a 1099. You just report it on Schedule C and Schedule SE.</p></details>
+<details class="faq"><summary>Why is my income tax zero at low income but the total is not?</summary><p>The standard deduction can wipe out income tax, but self-employment tax starts once net earnings reach $400. At $5,000 of profit, for example, the estimate is about $706 of self-employment tax and $0 income tax for a single filer.</p></details>
+<p><strong>Next step:</strong> turn the total into a plan with the <a href="../quarterly-tax-calculator/">quarterly tax calculator</a>, or see <a href="../1099-tax-deductions/">which deductions lower the bill</a>.</p>
+
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>1099Calc</h4>
+        <p>Free federal tax calculators for freelancers, independent contractors and self-employed people. 2026 tax year numbers, no account, no email.</p>
+      </div>
+      <div><h4>Calculators</h4><ul>
+        <li><a href="../1099-tax-calculator/">1099 tax calculator</a></li>
+        <li><a href="../quarterly-tax-calculator/">Quarterly tax calculator</a></li>
+        <li><a href="../self-employment-tax-calculator/">Self-employment tax calculator</a></li>
+        <li><a href="../1099-nec-tax-calculator/">1099-NEC tax calculator</a></li>
+        <li><a href="../1099-vs-w2-calculator/">1099 vs W-2 calculator</a></li>
+      </ul></div>
+      <div><h4>Guides</h4><ul>
+        <li><a href="../how-are-1099-taxes-calculated/">How 1099 taxes are calculated</a></li>
+        <li><a href="../quarterly-estimated-tax-due-dates-2026/">Quarterly tax due dates 2026</a></li>
+        <li><a href="../self-employment-tax-explained/">Self-employment tax explained</a></li>
+        <li><a href="../1099-nec-vs-1099-k/">1099-NEC vs 1099-K</a></li>
+        <li><a href="../how-much-to-set-aside-for-taxes-1099/">How much to set aside</a></li>
+        <li><a href="../1099-tax-deductions/">1099 tax deductions</a></li>
+      </ul></div>
+      <div><h4>By income</h4><ul>
+        <li><a href="../1099-tax-on-40000/">Tax on $40,000</a></li>
+        <li><a href="../1099-tax-on-50000/">Tax on $50,000</a></li>
+        <li><a href="../1099-tax-on-75000/">Tax on $75,000</a></li>
+        <li><a href="../1099-tax-on-100000/">Tax on $100,000</a></li>
+        <li><a href="../1099-tax-on-150000/">Tax on $150,000</a></li>
+        <li><a href="../about/">About &amp; privacy</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-legal">
+      <p><strong>Estimates only — not tax, legal or financial advice.</strong> Every number on this site is a federal estimate for the 2026 tax year. It assumes this is your only income and uses the standard deduction; it does not include state or local tax, credits, or the qualified business income deduction. Rules change and your situation may differ — check with a tax professional or IRS.gov before filing.</p>
+      <p>Last updated December 24, 2026. Built as a free side project. Official sources: IRS Rev. Proc. 2025-32 (2026 brackets and standard deduction), IRS Self-Employment Tax, IRS Form 1040-ES, IRS Form 8959.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
