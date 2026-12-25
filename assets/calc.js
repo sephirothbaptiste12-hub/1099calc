@@ -111,9 +111,35 @@
     };
   }
 
+  var MILEAGE_H1 = 0.725, MILEAGE_H2 = 0.76;
+  function mileageDeduction(m1, m2) {
+    m1 = Math.max(0, m1 || 0); m2 = Math.max(0, m2 || 0);
+    var d1 = m1 * MILEAGE_H1, d2 = m2 * MILEAGE_H2, total = d1 + d2, miles = m1 + m2;
+    return {
+      milesJanJun: m1, milesJulDec: m2, totalMiles: miles,
+      firstHalf: d1, secondHalf: d2, total: total,
+      averageRate: miles > 0 ? total / miles : 0
+    };
+  }
+
+  var HO_RATE = 5, HO_MAX_SQFT = 300;
+  function homeOffice(officeSqft, homeSqft, homeExpenses) {
+    var office = Math.max(0, officeSqft || 0), home = Math.max(0, homeSqft || 0), exp = Math.max(0, homeExpenses || 0);
+    var used = Math.min(office, HO_MAX_SQFT);
+    var simplified = used * HO_RATE;
+    var share = home > 0 ? Math.min(1, office / home) : 0;
+    var actual = exp * share;
+    return {
+      officeSqft: office, homeSqft: home, sqftUsed: used, businessShare: share,
+      simplified: simplified, actual: actual, best: Math.max(simplified, actual),
+      method: simplified >= actual ? 'simplified' : 'actual'
+    };
+  }
+
   var API = {
     incomeTax: incomeTax, seTax: seTax, calc1099: calc1099, calcQuarterly: calcQuarterly,
-    calcW2: calcW2, calc1099TakeHome: calc1099TakeHome, w2Equivalent: w2Equivalent, compare: compare
+    calcW2: calcW2, calc1099TakeHome: calc1099TakeHome, w2Equivalent: w2Equivalent, compare: compare,
+    mileageDeduction: mileageDeduction, homeOffice: homeOffice
   };
   if (typeof window !== 'undefined') window.TaxCalc = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
@@ -178,6 +204,25 @@
         diffLine: c.difference < 0
           ? 'At the same gross pay, the W-2 job leaves you ' + money(-c.difference) + ' more after federal tax.'
           : 'At the same gross pay, the 1099 gig leaves you ' + money(c.difference) + ' more after federal tax.'
+      });
+    } else if (kind === 'mileage') {
+      var md = mileageDeduction(num(field(form, 'miles1')), num(field(form, 'miles2')));
+      setOuts(form, {
+        totalDeduction: money(md.total), firstHalf: money(md.firstHalf), secondHalf: money(md.secondHalf),
+        totalMiles: Math.round(md.totalMiles).toLocaleString('en-US'),
+        averageRate: (Math.round(md.averageRate * 10000) / 100) + '¢'
+      });
+    } else if (kind === 'homeoffice') {
+      var ho = homeOffice(num(field(form, 'office')), num(field(form, 'home')), num(field(form, 'expenses')));
+      setOuts(form, {
+        simplified: money(ho.simplified), actual: money(ho.actual), best: money(ho.best),
+        sqftUsed: Math.round(ho.sqftUsed).toLocaleString('en-US'),
+        share: (ho.businessShare * 100).toFixed(1) + '%',
+        methodLine: ho.officeSqft <= 0
+          ? 'Enter your office square footage to compare the two methods.'
+          : (ho.method === 'simplified'
+            ? 'The simplified method gives the bigger deduction: ' + money(ho.simplified) + '.'
+            : 'The actual expense method gives the bigger deduction: ' + money(ho.actual) + '.')
       });
     }
   }

@@ -7,8 +7,9 @@ Live at: https://sephirothbaptiste12-hub.github.io/1099calc/
 - `1099-tax-calculator/` — full estimate: income tax + self-employment tax
 - `quarterly-tax-calculator/` — estimated quarterly payments
 - `self-employment-tax-calculator/` — the 15.3% broken down
-- `1099-nec-tax-calculator/` and `1099-vs-w2-calculator/` — more tools
+- `1099-nec-tax-calculator/`, `1099-vs-w2-calculator/`, `1099-k-tax-calculator/`, `mileage-deduction-calculator/`, `home-office-deduction-calculator/` — more tools
 - `how-are-1099-taxes-calculated/`, `quarterly-estimated-tax-due-dates-2026/`, `self-employment-tax-explained/`, `1099-nec-vs-1099-k/`, `how-much-to-set-aside-for-taxes-1099/`, `1099-tax-deductions/` — guides
-- `1099-tax-on-<amount>/` — breakdowns from $25,000 to $200,000
+- `1099-tax-on-<amount>/` — breakdowns from $25,000 to $500,000
+- `how-much-to-set-aside-for-taxes-on-<amount>/` — set-aside plans from $30,000 to $150,000
 
 Figures come from IRS Rev. Proc. 2025-32 (2026 brackets and standard deduction) and the IRS self-employment tax rules ($184,500 Social Security wage base for 2026). Estimates only, not tax advice.
