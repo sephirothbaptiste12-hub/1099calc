@@ -9,6 +9,8 @@ Live at: https://sephirothbaptiste12-hub.github.io/1099calc/
 - `self-employment-tax-calculator/` — the 15.3% broken down
 - `1099-nec-tax-calculator/`, `1099-vs-w2-calculator/`, `1099-k-tax-calculator/`, `mileage-deduction-calculator/`, `home-office-deduction-calculator/` — more tools
 - `how-are-1099-taxes-calculated/`, `quarterly-estimated-tax-due-dates-2026/`, `self-employment-tax-explained/`, `1099-nec-vs-1099-k/`, `how-much-to-set-aside-for-taxes-1099/`, `1099-tax-deductions/` — guides
+- `paycheck-calculator/`, `salary-to-hourly-calculator/`, `hourly-to-salary-calculator/` — take-home pay and pay conversion tools
+- `paycheck-calculator-<state>/` — paycheck calculators for states with no income tax on wages (Texas, Florida, Washington, Nevada, Tennessee, Wyoming, South Dakota, Alaska, New Hampshire)
 - `1099-tax-on-<amount>/` — breakdowns from $25,000 to $500,000
 - `how-much-to-set-aside-for-taxes-on-<amount>/` — set-aside plans from $30,000 to $150,000
 
