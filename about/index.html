@@ -45,7 +45,7 @@
 </ul>
 <p>Each calculator is checked against a test suite of hand-computed examples, and the same test cases are run in a browser to keep the page results identical. The results are estimates: they leave out state tax, credits, the QBI deduction, itemized deductions, most other income and anything unusual in your situation. They are not tax advice.</p>
 <h2>Privacy</h2>
-<p>Nothing you type into a calculator leaves your browser. The pages load no third-party scripts, fonts or images and set no cookies. GitHub Pages (the host) may keep standard server logs, as any web server does.</p>
+<p>Nothing you type into a calculator leaves your browser. The pages set no cookies, load no third-party scripts, fonts or images, and show no ads. One small exception: the footer shows a public visit count kept by Abacus (abacus.jasoncameron.dev), a free counter service. It gets one anonymous request per browser session to add 1 to that number — no calculator input, no cookie, and it is skipped if your browser blocks it. GitHub Pages (the host) may keep standard server logs, as any web server does.</p>
 <h2>Corrections</h2>
 <p>If a number looks wrong, it probably is worth fixing — the site is maintained as a side project by one person. The source is a public repository: <a href="https://github.com/sephirothbaptiste12-hub/1099calc">github.com/sephirothbaptiste12-hub/1099calc</a>.</p>
 
@@ -90,6 +90,7 @@
     </div>
     <div class="foot-legal">
       <p><strong>Estimates only — not tax, legal or financial advice.</strong> Every number on this site is a federal estimate for the 2026 tax year. It assumes this is your only income and uses the standard deduction; it does not include state or local tax, credits, or the qualified business income deduction. Rules change and your situation may differ — check with a tax professional or IRS.gov before filing.</p>
+      <p class="foot-views" id="visit-line" hidden>Visits so far: <strong id="visit-count-n"></strong></p>
       <p>Last updated December 24, 2026. Built as a free side project. Official sources: IRS Rev. Proc. 2025-32 (2026 brackets and standard deduction), IRS Self-Employment Tax, IRS Form 1040-ES, IRS Form 8959.</p>
     </div>
   </div>

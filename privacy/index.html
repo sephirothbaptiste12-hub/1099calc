@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — 1099Calc</title>
-<meta name="description" content="1099Calc privacy: calculators run entirely in your browser, no cookies, no analytics, no tracking, no ads.">
+<meta name="description" content="1099Calc privacy: calculators run entirely in your browser, no cookies, no analytics, no ads, and a simple anonymous visit counter.">
 <link rel="canonical" href="https://sephirothbaptiste12-hub.github.io/1099calc/privacy/">
 <meta property="og:title" content="Privacy — 1099Calc">
-<meta property="og:description" content="1099Calc privacy: calculators run entirely in your browser, no cookies, no analytics, no tracking, no ads.">
+<meta property="og:description" content="1099Calc privacy: calculators run entirely in your browser, no cookies, no analytics, no ads, and a simple anonymous visit counter.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sephirothbaptiste12-hub.github.io/1099calc/privacy/">
 <meta property="og:site_name" content="1099Calc">
@@ -38,6 +38,8 @@
 <p>All calculations run in JavaScript in your browser. The income, expenses and filing status you enter never leave your device and are not saved by this site. Refreshing the page clears them.</p>
 <h2>Cookies and tracking</h2>
 <p>This site sets no cookies, runs no analytics scripts, embeds no third-party fonts or images, and shows no ads.</p>
+<h2>Visitor counter</h2>
+<p>The footer shows a public count of visits. The first page you open in a browser tab sends one request to Abacus (abacus.jasoncameron.dev), a free counter service, which adds 1 to the number; later pages in the same tab only read it. The request contains no calculator input. A small flag kept in your tab's session storage stops double counting and clears when the tab closes. Like any web request, Abacus can see your IP address and browser type. If your browser or a content blocker stops the request, the count is simply not shown.</p>
 <h2>Hosting</h2>
 <p>The site is served by GitHub Pages. As with any web host, GitHub may log standard technical information (such as IP address, browser type and pages requested) to operate and secure the service. See GitHub's privacy statement for details.</p>
 <h2>Links</h2>
@@ -86,6 +88,7 @@
     </div>
     <div class="foot-legal">
       <p><strong>Estimates only — not tax, legal or financial advice.</strong> Every number on this site is a federal estimate for the 2026 tax year. It assumes this is your only income and uses the standard deduction; it does not include state or local tax, credits, or the qualified business income deduction. Rules change and your situation may differ — check with a tax professional or IRS.gov before filing.</p>
+      <p class="foot-views" id="visit-line" hidden>Visits so far: <strong id="visit-count-n"></strong></p>
       <p>Last updated December 24, 2026. Built as a free side project. Official sources: IRS Rev. Proc. 2025-32 (2026 brackets and standard deduction), IRS Self-Employment Tax, IRS Form 1040-ES, IRS Form 8959.</p>
     </div>
   </div>

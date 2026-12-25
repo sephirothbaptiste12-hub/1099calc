@@ -286,6 +286,31 @@
       });
     }
   }
+  /* Visitor counter: one anonymous count per browser session, kept by Abacus
+     (abacus.jasoncameron.dev; free, no account). No cookies. Skipped for local
+     files and automated browsers, and hidden if the service cannot be reached. */
+  var COUNTER_URL = 'https://abacus.jasoncameron.dev/';
+  var COUNTER_NS = 'sephirothbaptiste12-hub';
+  var COUNTER_KEY = '1099calc-visits';
+  function initVisitCounter() {
+    var line = document.getElementById('visit-line');
+    var out = document.getElementById('visit-count-n');
+    if (!line || !out || !window.fetch || location.protocol === 'file:' || navigator.webdriver) return;
+    var counted = false;
+    try {
+      counted = sessionStorage.getItem('counted1099') === '1';
+      if (!counted) sessionStorage.setItem('counted1099', '1');
+    } catch (e) { counted = false; }
+    fetch(COUNTER_URL + (counted ? 'get/' : 'hit/') + COUNTER_NS + '/' + COUNTER_KEY, { mode: 'cors', cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (j && typeof j.value === 'number') {
+          out.textContent = j.value.toLocaleString('en-US');
+          line.hidden = false;
+        }
+      })
+      .catch(function () {});
+  }
   function init() {
     var forms = document.querySelectorAll('form[data-calc]');
     for (var i = 0; i < forms.length; i++) {
@@ -295,6 +320,7 @@
         run(form);
       })(forms[i]);
     }
+    initVisitCounter();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
