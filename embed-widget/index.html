@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1099 Tax Calculator (2026) - Free Widget | 1099Calc</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/style.css?v=2026-12-26a">
+<style>
+body{background:#fff;padding:14px}
+.wrap{max-width:720px;margin:0 auto;padding:0}
+h1{font-size:1.35rem;margin:.2rem 0 .4rem}
+.lede{font-size:.95rem;margin:0 0 12px}
+.widget-foot{font-size:.8rem;margin:14px 0 0;text-align:center}
+.widget-foot a{color:#1d4ed8}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>1099 tax calculator (2026)</h1>
+<p class="lede">Federal income tax, 15.3% self-employment tax and quarterly set-aside on your 1099 income — free, no signup.</p>
+<form class="calc" data-calc="1099" id="calc" novalidate>
+<div class="calc-fields">
+  <div class="field"><label for="c-income">1099 income for the year</label><input id="c-income" name="income" type="number" inputmode="decimal" min="0" step="100" value="60000"></div>
+  <div class="field"><label for="c-expenses">Business expenses</label><input id="c-expenses" name="expenses" type="number" inputmode="decimal" min="0" step="100" value="0"></div>
+  <div class="field"><label for="c-status">Filing status</label><select id="c-status" name="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
+</div>
+<div class="calc-actions"><button class="btn" type="submit">Calculate</button><span class="small muted">Updates as you type · 2026 federal tax</span></div>
+<div class="results" aria-live="polite">
+  <div class="results-grid">
+    <div class="stat hero"><span class="label">Total federal tax</span><span class="value" data-out="totalTax">$12,989</span></div>
+    <div class="stat"><span class="label">Self-employment tax</span><span class="value" data-out="seTax">$8,478</span></div>
+    <div class="stat"><span class="label">Federal income tax</span><span class="value" data-out="incomeTax">$4,511</span></div>
+    <div class="stat"><span class="label">Quarterly set-aside</span><span class="value" data-out="quarterly">$3,247</span></div>
+  </div>
+  <p class="small muted" style="margin:10px 0 0">Federal estimate only. Not tax advice.</p>
+</div>
+</form>
+<p class="widget-foot"><a href="https://sephirothbaptiste12-hub.github.io/1099calc/" target="_blank" rel="noopener">1099 tax calculator</a> by 1099Calc · <a href="https://sephirothbaptiste12-hub.github.io/1099calc/1099-tax-by-state/" target="_blank" rel="noopener">state tax</a> · <a href="https://sephirothbaptiste12-hub.github.io/1099calc/1099-tax-deductions/" target="_blank" rel="noopener">deductions</a></p>
+</div>
+<script defer src="../assets/calc.js?v=2026-12-26a"></script>
+</body>
+</html>

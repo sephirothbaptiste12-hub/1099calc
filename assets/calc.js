@@ -1,6 +1,7 @@
-/* 1099Calc — client-side federal tax estimators for tax year 2026.
-   Mirrors tax_engine.py. Estimates only: federal, single income source,
-   standard deduction, no QBI deduction, no credits, no state tax. */
+/* 1099Calc — client-side tax estimators for tax year 2026.
+   Mirrors tax_engine.py and state_tax.py. Estimates only: federal, single income
+   source, standard deduction, no credits. State tax is a separate simplified
+   estimate (22 states); QBI and retirement limits are separate calculators. */
 (function () {
   'use strict';
 
@@ -173,11 +174,113 @@
     };
   }
 
+  /* ------------------------------------------------------------------ state income tax (mirror of state_tax.py) */
+  var STATES = [
+    { code: 'AK', name: 'Alaska', kind: 'none' },
+    { code: 'FL', name: 'Florida', kind: 'none' },
+    { code: 'NV', name: 'Nevada', kind: 'none' },
+    { code: 'NH', name: 'New Hampshire', kind: 'none' },
+    { code: 'SD', name: 'South Dakota', kind: 'none' },
+    { code: 'TN', name: 'Tennessee', kind: 'none' },
+    { code: 'TX', name: 'Texas', kind: 'none' },
+    { code: 'WA', name: 'Washington', kind: 'none' },
+    { code: 'WY', name: 'Wyoming', kind: 'none' },
+    { code: 'CO', name: 'Colorado', kind: 'flat', rate: 0.044, start: 'federal_taxable', ded: { single: 0, mfj: 0, hoh: 0 } },
+    { code: 'IA', name: 'Iowa', kind: 'flat', rate: 0.038, start: 'federal_taxable', ded: { single: 0, mfj: 0, hoh: 0 } },
+    { code: 'IL', name: 'Illinois', kind: 'flat', rate: 0.0495, start: 'agi', ded: { single: 2925, mfj: 5850, hoh: 2925 } },
+    { code: 'IN', name: 'Indiana', kind: 'flat', rate: 0.0295, start: 'agi', ded: { single: 1000, mfj: 2000, hoh: 1000 } },
+    { code: 'KY', name: 'Kentucky', kind: 'flat', rate: 0.035, start: 'agi', ded: { single: 3360, mfj: 3360, hoh: 3360 } },
+    { code: 'LA', name: 'Louisiana', kind: 'flat', rate: 0.03, start: 'agi', ded: { single: 12875, mfj: 25750, hoh: 12875 } },
+    { code: 'MA', name: 'Massachusetts', kind: 'brackets', start: 'agi', ded: { single: 4400, mfj: 8800, hoh: 4400 },
+      br: { single: [[0, 0.05], [1083150, 0.09]], mfj: [[0, 0.05], [1083150, 0.09]] } },
+    { code: 'MI', name: 'Michigan', kind: 'flat', rate: 0.0425, start: 'agi', ded: { single: 5900, mfj: 11800, hoh: 5900 } },
+    { code: 'NC', name: 'North Carolina', kind: 'flat', rate: 0.0399, start: 'agi', ded: { single: 12750, mfj: 25500, hoh: 12750 } },
+    { code: 'OH', name: 'Ohio', kind: 'brackets', start: 'agi', ded: { single: 0, mfj: 0, hoh: 0 },
+      br: { single: [[0, 0], [26050, 0.0275]], mfj: [[0, 0], [26050, 0.0275]] } },
+    { code: 'PA', name: 'Pennsylvania', kind: 'flat', rate: 0.0307, start: 'agi', ded: { single: 0, mfj: 0, hoh: 0 } },
+    { code: 'CA', name: 'California', kind: 'brackets', start: 'agi', ded: { single: 5540, mfj: 11080, hoh: 11080 },
+      br: { single: [[0, 0.01], [11079, 0.02], [26264, 0.04], [41452, 0.06], [57542, 0.08], [72724, 0.093], [371479, 0.103], [445771, 0.113], [742953, 0.123], [1000000, 0.133]],
+            mfj: [[0, 0.01], [22158, 0.02], [52528, 0.04], [82904, 0.06], [115084, 0.08], [145448, 0.093], [742958, 0.103], [891542, 0.113], [1000000, 0.123], [1485906, 0.133]] } },
+    { code: 'NY', name: 'New York', kind: 'brackets', start: 'agi', ded: { single: 8000, mfj: 16050, hoh: 11200 },
+      br: { single: [[0, 0.039], [8500, 0.044], [11700, 0.0515], [13900, 0.054], [80650, 0.059], [215400, 0.0685], [1077550, 0.0965], [5000000, 0.103], [25000000, 0.109]],
+            mfj: [[0, 0.039], [17150, 0.044], [23600, 0.0515], [27900, 0.054], [161550, 0.059], [323200, 0.0685], [2155350, 0.0965], [5000000, 0.103], [25000000, 0.109]] } }
+  ];
+  var STATE_BY_CODE = {};
+  for (var sti = 0; sti < STATES.length; sti++) STATE_BY_CODE[STATES[sti].code] = STATES[sti];
+  function progressive(base, br) {
+    var tax = 0;
+    for (var i = 0; i < br.length; i++) {
+      if (base <= br[i][0]) break;
+      var upper = i + 1 < br.length ? br[i + 1][0] : Infinity;
+      tax += (Math.min(base, upper) - br[i][0]) * br[i][1];
+    }
+    return tax;
+  }
+  function stateTaxable(st, agi, taxable, status) {
+    var base = st.start === 'federal_taxable' ? taxable : agi;
+    var ded = st.ded || {};
+    var d = ded[status] != null ? ded[status] : (ded.single || 0);
+    return Math.max(0, (base || 0) - d);
+  }
+  function stateTax(code, agi, taxable, status) {
+    var st = STATE_BY_CODE[String(code || '').toUpperCase()];
+    if (!st || st.kind === 'none') return 0;
+    status = (status === 'mfj' || status === 'hoh') ? status : 'single';
+    var base = stateTaxable(st, agi, taxable, status);
+    if (st.kind === 'flat') return base * st.rate;
+    return progressive(base, st.br[status] || st.br.single);
+  }
+  function calc1099State(gross, expenses, status, state) {
+    var r = calc1099(gross, expenses, status);
+    var st = STATE_BY_CODE[String(state || '').toUpperCase()];
+    var stax = st ? stateTax(st.code, r.agi, r.taxable, status) : 0;
+    var total = r.totalTax + stax;
+    r.state = st ? st.code : ''; r.stateName = st ? st.name : ''; r.stateTax = stax;
+    r.totalWithState = total; r.effectiveRateWithState = r.net > 0 ? total / r.net : 0;
+    r.takeHomeWithState = r.takeHome - stax;
+    return r;
+  }
+  /* ------------------------------------------------------------ 2026 retirement limits (IRS Notice 2025-67) */
+  function retirementMax(netProfit, age, plan) {
+    netProfit = Math.max(0, netProfit || 0);
+    age = parseInt(age || 0, 10) || 0;
+    plan = String(plan || '').toLowerCase().indexOf('sep') >= 0 ? 'sep' : 'solo401k';
+    var se = seTax(netProfit, 'single');
+    var comp = Math.max(0, Math.min(360000, netProfit - se.deductibleHalf));
+    var out = { plan: plan, age: age, compensation: comp, limit: 72000, deferral: 0, employer: 0, catchup: 0, contribution: 0 };
+    if (plan === 'sep') {
+      out.employer = Math.min(72000, 0.20 * comp);
+      out.contribution = out.employer;
+      return out;
+    }
+    var deferral = Math.min(24500, comp);
+    var employer = 0.25 * Math.max(0, comp - deferral);
+    var capped = Math.min(72000, deferral + employer);
+    employer = Math.max(0, capped - deferral);
+    var catchup = 0;
+    if (age >= 60 && age <= 63) catchup = 11250; else if (age >= 50) catchup = 8000;
+    out.deferral = deferral; out.employer = employer; out.catchup = catchup;
+    out.contribution = capped + catchup;
+    return out;
+  }
+  /* ------------------------------------------------------------ QBI deduction (section 199A, 2026) */
+  function qbiDeduction(qbi, taxableBefore, status) {
+    qbi = Math.max(0, qbi || 0);
+    var tb = Math.max(0, taxableBefore || 0);
+    var lo = status === 'mfj' ? 403500 : 201750, hi = status === 'mfj' ? 553500 : 276750;
+    if (qbi < 1000 || tb <= 0) return 0;
+    var base = Math.min(qbi, tb), raw = 0.20 * base;
+    if (tb > hi) raw = 0; else if (tb > lo) raw *= Math.max(0, (hi - tb) / (hi - lo));
+    return Math.min(tb, Math.max(raw, 400));
+  }
+
   var API = {
     incomeTax: incomeTax, seTax: seTax, calc1099: calc1099, calcQuarterly: calcQuarterly,
     calcW2: calcW2, calc1099TakeHome: calc1099TakeHome, w2Equivalent: w2Equivalent, compare: compare,
     mileageDeduction: mileageDeduction, homeOffice: homeOffice,
-    calcPaycheck: calcPaycheck, salaryToHourly: salaryToHourly, hourlyToSalary: hourlyToSalary
+    calcPaycheck: calcPaycheck, salaryToHourly: salaryToHourly, hourlyToSalary: hourlyToSalary,
+    STATES: STATES, stateTax: stateTax, calc1099State: calc1099State,
+    retirementMax: retirementMax, qbiDeduction: qbiDeduction
   };
   if (typeof window !== 'undefined') window.TaxCalc = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
@@ -284,6 +387,36 @@
         annual: money(hr.annual), monthly: money(hr.monthly), biweekly: money(hr.biweekly),
         weekly: money(hr.weekly), semimonthly: money(hr.semimonthly), workHours: Math.round(hr.workHours).toLocaleString('en-US')
       });
+    } else if (kind === '1099state') {
+      var rs = calc1099State(num(field(form, 'income')), num(field(form, 'expenses')), status, field(form, 'state'));
+      setOuts(form, {
+        totalTax: money(rs.totalTax), seTax: money(rs.seTax), incomeTax: money(rs.incomeTax),
+        stateTax: money(rs.stateTax), totalWithState: money(rs.totalWithState),
+        effectiveRate: pct(rs.effectiveRateWithState), quarterly: money(rs.totalWithState / 4),
+        takeHome: money(rs.takeHomeWithState)
+      });
+    } else if (kind === 'retire') {
+      var rr = retirementMax(num(field(form, 'income')), num(field(form, 'age')), field(form, 'plan'));
+      setOuts(form, {
+        compensation: money(rr.compensation), deferral: money(rr.deferral), employer: money(rr.employer),
+        catchup: money(rr.catchup), contribution: money(rr.contribution),
+        planLine: rr.plan === 'sep'
+          ? 'SEP-IRA: 20% of net earnings after the half self-employment tax deduction' + (rr.employer >= 72000 ? ' (capped at $72,000).' : '.')
+          : 'Solo 401(k): ' + money(rr.deferral) + ' elective deferral + ' + money(rr.employer) + ' employer profit-sharing' + (rr.catchup > 0 ? ' + ' + money(rr.catchup) + ' catch-up.' : '.')
+      });
+    } else if (kind === 'qbi') {
+      var rq = calc1099(num(field(form, 'income')), num(field(form, 'expenses')), status);
+      var ded = qbiDeduction(rq.agi, rq.taxable, status);
+      var newTaxable = Math.max(0, rq.taxable - ded);
+      var newIt = incomeTax(newTaxable, status);
+      var saved = rq.incomeTax - newIt;
+      setOuts(form, {
+        qbi: money(rq.agi), qbiDeduction: money(ded), taxSaved: money(saved),
+        totalWithQbi: money(rq.totalTax - saved),
+        qbiLine: ded <= 0
+          ? 'No QBI deduction applies at this income under these assumptions (QBI under $1,000, no taxable income, or taxable income above the phase-in range with no W-2 wages).'
+          : 'The QBI deduction lowers taxable income by ' + money(ded) + ' and federal income tax by ' + money(saved) + '. Self-employment tax is unchanged.'
+      });
     }
   }
   /* Visitor counter: one anonymous count per browser session, kept by Abacus
@@ -311,6 +444,27 @@
       })
       .catch(function () {});
   }
+  /* Page counters: one anonymous Abacus key per key page (1099calc-p-<slug>), hit once
+     per browser session, read on later pages. Never blocks the page; no cookies. */
+  var PAGE_TRACK = ['1099-tax-calculator', 'quarterly-tax-calculator', 'self-employment-tax-calculator',
+    '1099-vs-w2-calculator', '1099-nec-tax-calculator', '1099-k-tax-calculator',
+    'mileage-deduction-calculator', 'home-office-deduction-calculator', 'paycheck-calculator',
+    '1099-tax-deductions', 'how-are-1099-taxes-calculated', 'quarterly-estimated-tax-due-dates-2026',
+    'how-much-to-set-aside-for-taxes-1099', 'self-employment-tax-explained', '1099-nec-vs-1099-k',
+    '1099-tax-by-state', 'sep-ira-solo-401k-calculator', 'qbi-deduction-calculator',
+    's-corp-vs-sole-proprietor', 'embed', 'about'];
+  function initPageCounter() {
+    if (!window.fetch || location.protocol === 'file:' || navigator.webdriver) return;
+    var seg = location.pathname.replace(/^.*\/1099calc\//, '').split('/')[0] || 'home';
+    if (PAGE_TRACK.indexOf(seg) < 0) return;
+    var counted = false;
+    try {
+      counted = sessionStorage.getItem('pc-' + seg) === '1';
+      if (!counted) sessionStorage.setItem('pc-' + seg, '1');
+    } catch (e) { counted = false; }
+    fetch(COUNTER_URL + (counted ? 'get/' : 'hit/') + COUNTER_NS + '/1099calc-p-' + seg,
+      { mode: 'cors', cache: 'no-store', keepalive: true }).catch(function () {});
+  }
   function init() {
     var forms = document.querySelectorAll('form[data-calc]');
     for (var i = 0; i < forms.length; i++) {
@@ -321,6 +475,7 @@
       })(forms[i]);
     }
     initVisitCounter();
+    initPageCounter();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

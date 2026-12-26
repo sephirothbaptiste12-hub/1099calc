@@ -176,3 +176,10 @@ footer a:hover { color: #fff; text-decoration: underline; }
   .foot-grid { grid-template-columns: 1fr; }
   .card, .calc { padding: 17px; }
 }
+/* Wave 4: related links, embed page */
+.related { margin: 40px 0 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.related h2 { margin-top: 22px; }
+.embed-code { white-space: pre-wrap; word-break: break-word; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; font-size: .84rem; line-height: 1.5; overflow-x: auto; }
+.embed-preview { margin: 0 0 22px; }
+.embed-preview iframe { display: block; width: 100%; }
+pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }

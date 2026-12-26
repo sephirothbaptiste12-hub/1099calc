@@ -1,6 +1,6 @@
 # 1099Calc
 
-Free federal tax calculators for 1099 income (tax year 2026) — static HTML, no build step, no tracking.
+Free tax calculators for 1099 income (tax year 2026) — static HTML, no build step, no cookies or third-party tracking.
 
 Live at: https://sephirothbaptiste12-hub.github.io/1099calc/
 
@@ -13,6 +13,11 @@ Live at: https://sephirothbaptiste12-hub.github.io/1099calc/
 - `paycheck-calculator-<state>/` — paycheck calculators for states with no income tax on wages (Texas, Florida, Washington, Nevada, Tennessee, Wyoming, South Dakota, Alaska, New Hampshire)
 - `1099-tax-on-<amount>/` — breakdowns from $25,000 to $500,000
 - `how-much-to-set-aside-for-taxes-on-<amount>/` — set-aside plans from $30,000 to $150,000
+- `1099-tax-by-state/` and `1099-tax-calculator-<state>/` — state income tax on 1099 income: hub plus 22 states (all nine no-tax states, the flat-rate states, California and New York), simplified 2026 estimates. Data and math in `state_tax.py`.
+- `1099-vs-w2-on-<amount>/` — W-2 vs 1099 at the same gross pay, $30,000 to $200,000
+- `sep-ira-solo-401k-calculator/`, `qbi-deduction-calculator/`, `s-corp-vs-sole-proprietor/`, `1099-k-threshold-2026/` — retirement, QBI, S-corp and 1099-K tools and guides
+- `embed/` and `embed-widget/` — iframe embed snippet page and the standalone noindex widget (no counters run inside the iframe)
 - `labs/<slug>/` — the concept lab: 35 niche mini-sites (one per profession), each with its own brand, calculator and Abacus visit counter (`1099calc-lab-<slug>`). Built by `labs_build.py`, which `site_build.py` runs automatically.
+- Page counters: 21 key pages send one anonymous Abacus hit per browser session to `1099calc-p-<slug>` (aggregate counts only, no cookies; skipped for local files and automated browsers).
 
-Figures come from IRS Rev. Proc. 2025-32 (2026 brackets and standard deduction) and the IRS self-employment tax rules ($184,500 Social Security wage base for 2026). Estimates only, not tax advice.
+Figures come from IRS Rev. Proc. 2025-32 (2026 brackets, standard deduction, QBI thresholds), IRS Notice 2025-67 (2026 retirement limits), IRS Form 1099-K FAQs ($20,000 / 200 transactions) and the IRS self-employment tax rules ($184,500 Social Security wage base for 2026). State figures from Tax Foundation 2026 tables and state revenue departments. Estimates only, not tax advice.
