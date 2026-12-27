@@ -93,15 +93,21 @@
     };
   }
   var PAY_PERIODS = { weekly: 52, biweekly: 26, semimonthly: 24, monthly: 12 };
-  function calcPaycheck(annualGross, status, pretax, frequency) {
+  function calcPaycheck(annualGross, status, pretax, frequency, state) {
     var w = calcW2(annualGross, status, pretax);
     var n = PAY_PERIODS[frequency] || 26;
+    var st = STATE_BY_CODE[String(state || '').toUpperCase()];
+    var agi = Math.max(0, w.gross - w.pretax);
+    var stax = st ? stateTax(st.code, agi, Math.max(0, agi - STD[status]), status) : 0;
+    var totalTax = w.totalTax + stax;
+    var annualNet = w.takeHome - stax;
     return {
       gross: w.gross, pretax: w.pretax, frequency: PAY_PERIODS[frequency] ? frequency : 'biweekly', periods: n,
       fica: w.fica, socialSecurity: w.socialSecurity, medicare: w.medicare,
-      incomeTax: w.incomeTax, totalTax: w.totalTax, annualNet: w.takeHome,
-      grossPerPeriod: (w.gross - w.pretax) / n, taxPerPeriod: w.totalTax / n, netPerPeriod: w.takeHome / n,
-      effectiveRate: w.gross > 0 ? w.totalTax / w.gross : 0
+      incomeTax: w.incomeTax, federalTax: w.totalTax, state: st ? st.code : '', stateName: st ? st.name : '',
+      stateTax: stax, totalTax: totalTax, annualNet: annualNet,
+      grossPerPeriod: (w.gross - w.pretax) / n, taxPerPeriod: totalTax / n, netPerPeriod: annualNet / n,
+      effectiveRate: w.gross > 0 ? totalTax / w.gross : 0
     };
   }
   function salaryToHourly(annual, hoursPerWeek, weeksPerYear) {
@@ -366,14 +372,14 @@
             : 'The actual expense method gives the bigger deduction: ' + money(ho.actual) + '.')
       });
     } else if (kind === 'paycheck') {
-      var pk = calcPaycheck(num(field(form, 'gross')), status, num(field(form, 'pretax')), field(form, 'frequency'));
+      var pk = calcPaycheck(num(field(form, 'gross')), status, num(field(form, 'pretax')), field(form, 'frequency'), field(form, 'state'));
       var freqName = { weekly: 'week', biweekly: 'two weeks', semimonthly: 'semi-monthly check', monthly: 'month' }[pk.frequency] || 'two weeks';
       setOuts(form, {
         netPerPeriod: money(pk.netPerPeriod), grossPerPeriod: money(pk.grossPerPeriod),
         taxPerPeriod: money(pk.taxPerPeriod), annualNet: money(pk.annualNet),
-        incomeTax: money(pk.incomeTax), fica: money(pk.fica), totalTax: money(pk.totalTax),
+        incomeTax: money(pk.incomeTax), stateTax: money(pk.stateTax), fica: money(pk.fica), totalTax: money(pk.totalTax),
         annualGross: money(pk.gross), effectiveRate: pct(pk.effectiveRate),
-        periodLine: 'Estimated take-home pay of ' + money(pk.netPerPeriod) + ' per ' + freqName + ' after about ' + money(pk.taxPerPeriod) + ' in federal tax and FICA.'
+        periodLine: 'Estimated take-home pay of ' + money(pk.netPerPeriod) + ' per ' + freqName + ' after about ' + money(pk.taxPerPeriod) + ' in federal tax, FICA' + (pk.state ? ' and ' + pk.stateName + ' state income tax' : '') + '.'
       });
     } else if (kind === 'salary') {
       var sr = salaryToHourly(num(field(form, 'income')), num(field(form, 'hours')), num(field(form, 'weeks')));

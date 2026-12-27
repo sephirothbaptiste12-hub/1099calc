@@ -15,11 +15,11 @@
 <meta name="theme-color" content="#141a2e">
 <meta name="google-site-verification" content="EwRjBGL2mD-E256HptHalwio87vEtKXD7zX1qq0_00U">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 56'%3E%3Crect width='64' height='56' rx='12' fill='%23141a2e'/%3E%3Ctext x='32' y='36' font-family='Arial' font-size='22' font-weight='700' text-anchor='middle' fill='%23f5b301'%3E1099%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="../assets/style.css?v=2026-12-26a">
+<link rel="stylesheet" href="../assets/style.css?v=2026-12-26b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "New Hampshire Paycheck Calculator 2026", "description": "Free New Hampshire paycheck calculator for 2026. New Hampshire has no state income tax on wages, so estimate take-home pay from federal income tax and FICA: on $80,000 a year about $65,110.", "url": "https://sephirothbaptiste12-hub.github.io/1099calc/paycheck-calculator-new-hampshire/", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sephirothbaptiste12-hub.github.io/1099calc/"}, {"@type": "ListItem", "position": 2, "name": "New Hampshire paycheck calculator", "item": "https://sephirothbaptiste12-hub.github.io/1099calc/paycheck-calculator-new-hampshire/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does New Hampshire have state income tax?", "acceptedAnswer": {"@type": "Answer", "text": "No. New Hampshire does not tax wages. Its tax on interest and dividends was phased out and ended after 2024, so nothing comes out for state tax."}}, {"@type": "Question", "name": "How much tax comes out of an $80,000 paycheck in New Hampshire?", "acceptedAnswer": {"@type": "Answer", "text": "About $14,890 a year for a single filer with no pre-tax deductions: $8,770 of federal income tax and $6,120 of Social Security and Medicare. That leaves roughly $65,110 take-home, or about $2,504 every two weeks."}}, {"@type": "Question", "name": "What is take-home pay on $60,000 in New Hampshire?", "acceptedAnswer": {"@type": "Answer", "text": "About $50,390 a year, or roughly $1,938 per two-week paycheck ($4,199 a month), after $5,020 of federal income tax and $4,590 of FICA for a single filer with no pre-tax deductions."}}, {"@type": "Question", "name": "What is not included in this estimate?", "acceptedAnswer": {"@type": "Answer", "text": "Pre-tax deductions you have not entered, employer-specific deductions such as garnishments or union dues, and state programs. New Hampshire has no local income tax. It is an estimate, not payroll or tax advice."}}]}</script>
-<script defer src="../assets/calc.js?v=2026-12-26a"></script>
+<script defer src="../assets/calc.js?v=2026-12-26b"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,8 +42,9 @@
   <div class="field"><label for="c-pretax">Pre-tax deductions (optional)</label><input id="c-pretax" name="pretax" type="number" inputmode="decimal" min="0" step="500" value="0"><div class="hint">401(k), health insurance, HSA. Enter 0 if none.</div></div>
   <div class="field"><label for="c-status">Filing status</label><select id="c-status" name="status"><option value="single">Single</option><option value="mfj">Married filing jointly</option><option value="hoh">Head of household</option></select></div>
   <div class="field"><label for="c-frequency">Pay frequency</label><select id="c-frequency" name="frequency"><option value="biweekly">Every two weeks (26 paychecks)</option><option value="weekly">Weekly (52 paychecks)</option><option value="semimonthly">Twice a month (24 paychecks)</option><option value="monthly">Monthly (12 paychecks)</option></select></div>
+  <div class="field"><label for="c-state">State income tax</label><select id="c-state" name="state"><option value="">No state income tax — federal only</option><option value="AK">Alaska (no income tax)</option><option value="CA">California (13.3% top)</option><option value="CO">Colorado (4.4% top)</option><option value="FL">Florida (no income tax)</option><option value="IL">Illinois (4.95% top)</option><option value="IN">Indiana (2.95% top)</option><option value="IA">Iowa (3.8% top)</option><option value="KY">Kentucky (3.5% top)</option><option value="LA">Louisiana (3% top)</option><option value="MA">Massachusetts (9% top)</option><option value="MI">Michigan (4.25% top)</option><option value="NV">Nevada (no income tax)</option><option value="NH" selected>New Hampshire (no income tax)</option><option value="NY">New York (10.9% top)</option><option value="NC">North Carolina (3.99% top)</option><option value="OH">Ohio (2.75% top)</option><option value="PA">Pennsylvania (3.07% top)</option><option value="SD">South Dakota (no income tax)</option><option value="TN">Tennessee (no income tax)</option><option value="TX">Texas (no income tax)</option><option value="WA">Washington (no income tax)</option><option value="WY">Wyoming (no income tax)</option></select><div class="hint">Pick a state for a simplified state income tax estimate. Local taxes and disability premiums are not included.</div></div>
 </div>
-<div class="calc-actions"><button class="btn" type="submit">Calculate</button><span class="small muted">Updates as you type · 2026 federal tax</span></div>
+<div class="calc-actions"><button class="btn" type="submit">Calculate</button><span class="small muted">Updates as you type · 2026 federal + state estimate</span></div>
 <div class="results" aria-live="polite">
   <div class="results-grid">
     <div class="stat hero"><span class="label">Take-home per paycheck</span><span class="value" data-out="netPerPeriod">$2,504</span></div>
@@ -52,8 +53,9 @@
     <div class="stat"><span class="label">Take-home pay per year</span><span class="value" data-out="annualNet">$65,110</span></div>
     <div class="stat"><span class="label">Federal income tax for the year</span><span class="value" data-out="incomeTax">$8,770</span></div>
     <div class="stat"><span class="label">Social Security + Medicare</span><span class="value" data-out="fica">$6,120</span></div>
+    <div class="stat"><span class="label">New Hampshire state income tax for the year</span><span class="value" data-out="stateTax">$0</span></div>
   </div>
-  <p class="status-line" data-out="periodLine">Estimated take-home pay of $2,504 per two weeks after about $573 in federal tax and FICA.</p>
+  <p class="status-line" data-out="periodLine">Estimated take-home pay of $2,504 per two weeks after about $573 in federal tax, FICA and New Hampshire state income tax.</p>
   <p class="small muted" style="margin:8px 0 0">State income tax: none in New Hampshire. This estimate covers federal income tax and FICA only.</p>
 </div>
 </form>

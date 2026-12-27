@@ -10,7 +10,7 @@ Live at: https://sephirothbaptiste12-hub.github.io/1099calc/
 - `1099-nec-tax-calculator/`, `1099-vs-w2-calculator/`, `1099-k-tax-calculator/`, `mileage-deduction-calculator/`, `home-office-deduction-calculator/` — more tools
 - `how-are-1099-taxes-calculated/`, `quarterly-estimated-tax-due-dates-2026/`, `self-employment-tax-explained/`, `1099-nec-vs-1099-k/`, `how-much-to-set-aside-for-taxes-1099/`, `1099-tax-deductions/` — guides
 - `paycheck-calculator/`, `salary-to-hourly-calculator/`, `hourly-to-salary-calculator/` — take-home pay and pay conversion tools
-- `paycheck-calculator-<state>/` — paycheck calculators for states with no income tax on wages (Texas, Florida, Washington, Nevada, Tennessee, Wyoming, South Dakota, Alaska, New Hampshire)
+- `paycheck-calculator-<state>/` — paycheck calculators for all 22 states: the nine with no income tax on wages (Texas, Florida, Washington, Nevada, Tennessee, Wyoming, South Dakota, Alaska, New Hampshire) and the 13 income-tax states (Colorado, Iowa, Illinois, Indiana, Kentucky, Louisiana, Massachusetts, Michigan, North Carolina, Ohio, Pennsylvania, California, New York) with a simplified 2026 state income tax estimate. The hub calculator has a state picker; state data and math in `state_tax.py`.
 - `1099-tax-on-<amount>/` — breakdowns from $15,000 to $1,000,000 (32 core levels + 14 extra long-tail levels)
 - `1099-tax-calculator-<state>-<amount>/` — 264 state x income pages: 22 states at 12 income levels ($30,000 to $400,000) with federal + state breakdown, by-status table and state comparison
 - `how-much-to-set-aside-for-taxes-on-<amount>/` — set-aside plans from $20,000 to $200,000 (13 levels)
